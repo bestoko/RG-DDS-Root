@@ -4,6 +4,12 @@
 
 本仓库仅以 KernelSU Next 作为 root 方案示例；Magisk、APatch 等其他 root 方案可自行用对应原厂镜像修补。
 
+## 官方 OTA 备份
+
+[首次 OTA · V1.5.25 → V1.6.27](official-ota-archive/V1.5.25-to-V1.6.27/)（2026-12-17 发布） · [下载 GitHub 备份](https://github.com/bestoko/RG-DDS-Root/releases/download/ota-v1.5.25-to-v1.6.27/RG-DDS_OTA_V1.5.25_to_V1.6.27_incremental.zip) · [官方原始链接](http://iotdown.mayitek.com/delta/1785998051/42771984/fJDcB1WW.zip)
+
+下载地址来自 RG DDS 系统更新应用 FotaApp 的检查更新响应，通过 ADB logcat 提取。ZIP 已与服务器提供的 SHA-256 核对一致，保存在 GitHub Releases。此包依赖 V1.5.25 原厂分区，**不能用作全量刷机包**。
+
 ## 设备信息
 
 - 设备：ANBERNIC RG DDS（产品/board：`pineapple`，SoC：`SG6275P`）
@@ -18,6 +24,7 @@
 ## 仓库内容
 
 ```text
+official-ota-archive/  官方 OTA 来源、下载链接与校验文件
 backup/     boot/init_boot/vbmeta 原厂分区备份
 patched/    KernelSU Next 修补后的 init_boot_b
 apk/        修补时使用的 KernelSU Next APK
