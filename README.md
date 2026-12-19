@@ -1,8 +1,34 @@
 # RG DDS Root Backup
 
-本仓库保存 ANBERNIC RG DDS 的 boot 链原厂分区备份、KernelSU Next 修补后的 `init_boot_b`，以及修补时使用的 KernelSU Next APK。镜像均来自本机实际分区，不是通用刷机包。
+本仓库保存 ANBERNIC RG DDS 的 boot 链原厂分区备份、KernelSU Next 修补后的 `init_boot`，以及修补时使用的 KernelSU Next APK。镜像均来自本机实际分区，不是通用刷机包。
 
 本仓库仅以 KernelSU Next 作为 root 方案示例；Magisk、APatch 等其他 root 方案可自行用对应原厂镜像修补。
+
+## 保留 Root 升级前必读（V1.5.25 → V1.6.27）
+
+> **安装增量 OTA 前先恢复当前槽的原厂 `init_boot`。恢复后不要重启，OTA 安装完成后也先不要重启。**
+>
+> 本机从 B 槽升级到 A 槽。以下流程适用于已解锁、使用 KernelSU Next LKM 的设备。先用 `adb shell getprop ro.boot.slot_suffix` 确认当前槽，后续更新不要照搬槽位字母。
+
+1. 在当前系统仍有 Root 权限时，备份现有镜像并恢复**当前版本、当前槽位**的原厂分区。本次使用 [V1.5.25 原厂 init_boot_b](backup/init_boot_b.img)。回读分区并核对 [SHA-256](SHA256SUMS)。本机使用 KSU「恢复原厂镜像」后仍有字节差异，OTA 报错 `20 / VALIDATE_SOURCE_HASH_ERROR`。写回原厂备份后校验通过。
+2. 保持当前 Root 会话，安装官方 OTA。确认安装成功并提示重启后，**暂不重启**。确认 OTA 目标槽，先备份其中的新版原厂镜像。
+3. 任选一种方式修补目标槽：
+   - 将**新版固件**对应的修补镜像刷入非活动槽的 `init_boot`（本次为 `init_boot_a`），回读核对哈希。仅用 `adb push` 复制文件不会写入分区。
+   - 在 KernelSU Next 中选择「安装到未使用的槽位（OTA 后）」，按提示完成安装。
+4. 确认修补成功后再重启。检查系统版本、活动槽以及 `adb shell su -c id` 是否返回 `uid=0(root)`（需先授权 Shell）。
+
+## V1.6.27 分区与修补镜像（A 槽）
+
+2026-12-18 官方 OTA 安装完成后、首次重启前，通过 ADB 和 Root 权限从目标 A 槽读取以下三个原厂分区。固件编译标识为 `BQ2A.260427.001-BP2A.250705.008_20261216-1428`。修补镜像由机上的 KernelSU Next 使用本次备份的 `init_boot_a.img` 生成，已刷入 A 槽并通过完整回读校验。
+
+| 文件 | 字节数 | 用途 |
+| --- | ---: | --- |
+| [boot_a.img](backup/V1.6.27/boot_a.img) | 100,663,296 | 原厂 boot |
+| [init_boot_a.img](backup/V1.6.27/init_boot_a.img) | 8,388,608 | 原厂 init_boot |
+| [vbmeta_a.img](backup/V1.6.27/vbmeta_a.img) | 65,536 | 原厂 vbmeta |
+| [kernelsu_next_patched_20261218_122521.img](patched/V1.6.27/kernelsu_next_patched_20261218_122521.img) | 8,388,608 | KernelSU Next v3.4.2 修补的 init_boot（`bundled=1`） |
+
+完整校验值见 [SHA256SUMS](SHA256SUMS)。旧版文件仍保留在 `backup/` 和 `patched/` 根目录。下方旧版 Fastboot 命令仅适用于 V1.5.25 的 B 槽。
 
 ## 官方 OTA 备份
 
@@ -17,9 +43,9 @@
 - 系统 Build 指纹：`qti/pineapple/pineapple:16/BQ2A.260427.001-BP2A.250705.008/eng.builde:user/test-keys`
 - 内核：`6.1.162-android14-11-maybe-dirty`（KMI `android14-11`）
 - 安全补丁：`2026-04-05`
-- 当前活动槽：`_b`
+- 本机活动槽：V1.5.25 为 `_b`，V1.6.27 为 `_a`
 - Bootloader：已解锁（`ro.boot.flash.locked=0`）
-- Root 方案：KernelSU Next manager `v3.4.2`（package `com.rifsxd.ksunext`，versionCode `33355`），通过修补 `init_boot_b` 刷入
+- Root 方案：KernelSU Next manager `v3.4.2`（package `com.rifsxd.ksunext`，versionCode `33355`），通过修补对应槽位的 `init_boot` 刷入
 
 ## 仓库内容
 
@@ -31,18 +57,18 @@ apk/        修补时使用的 KernelSU Next APK
 SHA256SUMS  所有镜像与 APK 的 SHA-256
 ```
 
-### backup/
+### backup/（升级前备份）
 
 | 文件 | 字节数 | 说明 |
 |---|---:|---|
 | [boot_a.img](backup/boot_a.img) | 100,663,296 | 槽 a 的 boot 备份，未做启动测试 |
-| [boot_b.img](backup/boot_b.img) | 100,663,296 | 槽 b（当前活动槽）的 boot 备份 |
+| [boot_b.img](backup/boot_b.img) | 100,663,296 | 槽 b（升级前活动槽）的 boot 备份 |
 | [init_boot_a.img](backup/init_boot_a.img) | 8,388,608 | 槽 a 的 init_boot 备份，未做启动测试 |
 | [init_boot_b.img](backup/init_boot_b.img) | 8,388,608 | 槽 b 的原厂 init_boot（未打补丁） |
 | [vbmeta_a.img](backup/vbmeta_a.img) | 65,536 | 槽 a 的 vbmeta 备份 |
 | [vbmeta_b.img](backup/vbmeta_b.img) | 65,536 | 槽 b 的 vbmeta 备份 |
 
-### patched/
+### patched/（升级前备份）
 
 | 文件 | 字节数 | 说明 |
 |---|---:|---|
@@ -60,15 +86,15 @@ SHA256SUMS  所有镜像与 APK 的 SHA-256
 sha256sum -c SHA256SUMS
 ```
 
-## 镜像来源
+## 镜像来源（V1.5.25，B 槽）
 
-这些备份是在 2026-12-15 通过 DSU 启动临时 userdebug GSI（LineageOS 24.0 pure userdebug，Android 17，安全补丁 2026-11-01），并在 guest 中取得 `adb root` 后，从主系统的 `/dev/block/by-name/` 只读提取的。提取时没有写入主系统分区；之后才刷入 KernelSU Next 修补镜像。
+旧版备份是在 2026-12-15 通过 DSU 启动临时 userdebug GSI（LineageOS 24.0 pure userdebug，Android 17，安全补丁 2026-11-01），并在 guest 中取得 `adb root` 后，从主系统的 `/dev/block/by-name/` 只读提取的。提取时没有写入主系统分区；之后才刷入 KernelSU Next 修补镜像。
 
-- 当前活动槽为 `_b`，因此 **KernelSU 修补和刷写都针对 `init_boot_b`**。
+- 升级前活动槽为 `_b`，因此 **KernelSU 修补和刷写都针对 `init_boot_b`**。
 - 槽 a 的 `boot_a` / `init_boot_a` 也一并提取，仅作备份；未验证槽 a 是否能启动。
 - 本机没有已知可用的 EDL/Firehose loader；请保留原厂备份，不要在没有恢复手段的情况下刷写。
 
-## 刷入 KernelSU Next
+## 刷入 KernelSU Next（V1.5.25，B 槽）
 
 要求：bootloader 已解锁，且设备必须是同型号、同固件和同槽位。
 
@@ -113,7 +139,7 @@ adb shell su -c 'sha256sum /dev/block/by-name/init_boot_b'
 - 主系统是 `user` build，`adb root` 仍可能失败；这不代表 KernelSU 没有生效。以 `su` 的结果为准。
 - SELinux 保持 `Enforcing` 是正常状态。
 
-## 其他 Root 方式
+## 其他 Root 方式（V1.5.25，B 槽）
 
 本仓库以 KernelSU Next 为例记录本次 root 过程；`backup/boot_b.img` 和 `backup/init_boot_b.img` 同样是原厂镜像，可用于自行尝试其他 root 方案，例如 Magisk、APatch 或其他自行修补方案。
 
@@ -129,7 +155,7 @@ adb shell su -c 'sha256sum /dev/block/by-name/init_boot_b'
 - 不要混用不同方案的修补结果，也不要刷入其他设备、其他固件版本或其他槽位的镜像。
 - 刷写前请保留原厂备份；如果刷写失败，可按上文方法恢复 `init_boot_b.img`。
 
-## 撤销 Root / 恢复原厂 init_boot
+## 撤销 Root / 恢复原厂 init_boot（V1.5.25，B 槽）
 
 使用 `backup/init_boot_b.img` 恢复原厂镜像：
 
