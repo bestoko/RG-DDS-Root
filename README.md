@@ -10,12 +10,21 @@
 >
 > 本机从 B 槽升级到 A 槽。以下流程适用于已解锁、使用 KernelSU Next LKM 的设备。先用 `adb shell getprop ro.boot.slot_suffix` 确认当前槽，后续更新不要照搬槽位字母。
 
-1. 在当前系统仍有 Root 权限时，备份现有镜像并恢复**当前版本、当前槽位**的原厂分区。本次使用 [V1.5.25 原厂 init_boot_b](backup/init_boot_b.img)。回读分区并核对 [SHA-256](SHA256SUMS)。本机使用 KSU「恢复原厂镜像」后仍有字节差异，OTA 报错 `20 / VALIDATE_SOURCE_HASH_ERROR`。写回原厂备份后校验通过。
+1. 在当前系统仍有 Root 权限时，备份现有镜像并恢复**当前版本、当前槽位**的原厂分区。本次使用 [V1.5.25 原厂 init_boot_b](backup/V1.5.25/init_boot_b.img)。回读分区并核对 [SHA-256](SHA256SUMS)。本机使用 KSU「恢复原厂镜像」后仍有字节差异，OTA 报错 `20 / VALIDATE_SOURCE_HASH_ERROR`。写回原厂备份后校验通过。
 2. 保持当前 Root 会话，安装官方 OTA。确认安装成功并提示重启后，**暂不重启**。确认 OTA 目标槽，先备份其中的新版原厂镜像。
 3. 任选一种方式修补目标槽：
    - 将**新版固件**对应的修补镜像刷入非活动槽的 `init_boot`（本次为 `init_boot_a`），回读核对哈希。仅用 `adb push` 复制文件不会写入分区。
    - 在 KernelSU Next 中选择「安装到未使用的槽位（OTA 后）」，按提示完成安装。
 4. 确认修补成功后再重启。检查系统版本、活动槽以及 `adb shell su -c id` 是否返回 `uid=0(root)`（需先授权 Shell）。
+
+## 版本索引
+
+| 固件版本 | 本机运行该版本的槽位 | 原厂镜像 | KernelSU Next 修补镜像 |
+| --- | --- | --- | --- |
+| V1.6.27 | A | [A 槽](backup/V1.6.27/) | [init_boot_a](patched/V1.6.27/) |
+| V1.5.25 | B | [A、B 槽](backup/V1.5.25/) | [init_boot_b](patched/V1.5.25/) |
+
+管理器按 [KernelSU Next 版本](apk/v3.4.2/) 归档，[官方增量 OTA](official-ota-archive/) 按起始版本和目标版本归档。所有命令均以仓库根目录为工作目录。
 
 ## V1.6.27 分区与修补镜像（A 槽）
 
@@ -28,7 +37,7 @@
 | [vbmeta_a.img](backup/V1.6.27/vbmeta_a.img) | 65,536 | 原厂 vbmeta |
 | [kernelsu_next_patched_20261218_122521.img](patched/V1.6.27/kernelsu_next_patched_20261218_122521.img) | 8,388,608 | KernelSU Next v3.4.2 修补的 init_boot（`bundled=1`） |
 
-完整校验值见 [SHA256SUMS](SHA256SUMS)。旧版文件仍保留在 `backup/` 和 `patched/` 根目录。下方旧版 Fastboot 命令仅适用于 V1.5.25 的 B 槽。
+完整校验值见 [SHA256SUMS](SHA256SUMS)。下方旧版 Fastboot 命令仅适用于 V1.5.25 的 B 槽。
 
 ## 官方 OTA 备份
 
@@ -47,38 +56,30 @@
 - Bootloader：已解锁（`ro.boot.flash.locked=0`）
 - Root 方案：KernelSU Next manager `v3.4.2`（package `com.rifsxd.ksunext`，versionCode `33355`），通过修补对应槽位的 `init_boot` 刷入
 
-## 仓库内容
+### V1.5.25 升级前原厂备份（A、B 槽）
 
-```text
-official-ota-archive/  官方 OTA 来源、下载链接与校验文件
-backup/     boot/init_boot/vbmeta 原厂分区备份
-patched/    KernelSU Next 修补后的 init_boot_b
-apk/        修补时使用的 KernelSU Next APK
-SHA256SUMS  所有镜像与 APK 的 SHA-256
-```
-
-### backup/（升级前备份）
+版本按备份时运行的系统归档。当时活动槽为 B，A 槽的固件版本和启动状态未单独验证。
 
 | 文件 | 字节数 | 说明 |
 |---|---:|---|
-| [boot_a.img](backup/boot_a.img) | 100,663,296 | 槽 a 的 boot 备份，未做启动测试 |
-| [boot_b.img](backup/boot_b.img) | 100,663,296 | 槽 b（升级前活动槽）的 boot 备份 |
-| [init_boot_a.img](backup/init_boot_a.img) | 8,388,608 | 槽 a 的 init_boot 备份，未做启动测试 |
-| [init_boot_b.img](backup/init_boot_b.img) | 8,388,608 | 槽 b 的原厂 init_boot（未打补丁） |
-| [vbmeta_a.img](backup/vbmeta_a.img) | 65,536 | 槽 a 的 vbmeta 备份 |
-| [vbmeta_b.img](backup/vbmeta_b.img) | 65,536 | 槽 b 的 vbmeta 备份 |
+| [boot_a.img](backup/V1.5.25/boot_a.img) | 100,663,296 | 槽 a 的 boot 备份，未做启动测试 |
+| [boot_b.img](backup/V1.5.25/boot_b.img) | 100,663,296 | 槽 b（升级前活动槽）的 boot 备份 |
+| [init_boot_a.img](backup/V1.5.25/init_boot_a.img) | 8,388,608 | 槽 a 的 init_boot 备份，未做启动测试 |
+| [init_boot_b.img](backup/V1.5.25/init_boot_b.img) | 8,388,608 | 槽 b 的原厂 init_boot（未打补丁） |
+| [vbmeta_a.img](backup/V1.5.25/vbmeta_a.img) | 65,536 | 槽 a 的 vbmeta 备份 |
+| [vbmeta_b.img](backup/V1.5.25/vbmeta_b.img) | 65,536 | 槽 b 的 vbmeta 备份 |
 
-### patched/（升级前备份）
-
-| 文件 | 字节数 | 说明 |
-|---|---:|---|
-| [kernelsu_next_patched_20261215_140311.img](patched/kernelsu_next_patched_20261215_140311.img) | 8,388,608 | 由 `backup/init_boot_b.img` 经 KernelSU Next v3.4.2 修补得到 |
-
-### apk/
+### V1.5.25 修补镜像（B 槽）
 
 | 文件 | 字节数 | 说明 |
 |---|---:|---|
-| [KernelSU_Next_v3.4.2_33355-release.apk](apk/KernelSU_Next_v3.4.2_33355-release.apk) | 16,682,167 | 修补时使用的 KernelSU Next APK（v3.4.2，versionCode 33355） |
+| [kernelsu_next_patched_20261215_140311.img](patched/V1.5.25/kernelsu_next_patched_20261215_140311.img) | 8,388,608 | 由 `backup/V1.5.25/init_boot_b.img` 经 KernelSU Next v3.4.2 修补得到 |
+
+### KernelSU Next 管理器（两版固件共用）
+
+| 文件 | 字节数 | 说明 |
+|---|---:|---|
+| [KernelSU_Next_v3.4.2_33355-release.apk](apk/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk) | 16,682,167 | 修补时使用的 KernelSU Next APK（v3.4.2，versionCode 33355） |
 
 完整校验值见 [SHA256SUMS](SHA256SUMS)。例如在 Linux / Git Bash 中：
 
@@ -98,7 +99,7 @@ sha256sum -c SHA256SUMS
 
 要求：bootloader 已解锁，且设备必须是同型号、同固件和同槽位。
 
-1. 将 `apk/KernelSU_Next_v3.4.2_33355-release.apk` 安装到设备，或确认已安装同版本 manager。
+1. 将 `apk/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk` 安装到设备，或确认已安装同版本 manager。
 2. 进入 fastbootd（**不要直接在 bootloader 的 fastboot 中写 init_boot**；本机在该模式下会报 `unknown command`）：
 
 ```bash
@@ -112,7 +113,7 @@ fastboot getvar current-slot   # 应为 b
 3. 刷入修补后的镜像：
 
 ```bash
-fastboot flash init_boot_b patched/kernelsu_next_patched_20261215_140311.img
+fastboot flash init_boot_b patched/V1.5.25/kernelsu_next_patched_20261215_140311.img
 fastboot reboot
 ```
 
@@ -141,7 +142,7 @@ adb shell su -c 'sha256sum /dev/block/by-name/init_boot_b'
 
 ## 其他 Root 方式（V1.5.25，B 槽）
 
-本仓库以 KernelSU Next 为例记录本次 root 过程；`backup/boot_b.img` 和 `backup/init_boot_b.img` 同样是原厂镜像，可用于自行尝试其他 root 方案，例如 Magisk、APatch 或其他自行修补方案。
+本仓库以 KernelSU Next 为例记录本次 root 过程；`backup/V1.5.25/boot_b.img` 和 `backup/V1.5.25/init_boot_b.img` 同样是原厂镜像，可用于自行尝试其他 root 方案，例如 Magisk、APatch 或其他自行修补方案。
 
 通用思路：
 
@@ -157,17 +158,17 @@ adb shell su -c 'sha256sum /dev/block/by-name/init_boot_b'
 
 ## 撤销 Root / 恢复原厂 init_boot（V1.5.25，B 槽）
 
-使用 `backup/init_boot_b.img` 恢复原厂镜像：
+使用 `backup/V1.5.25/init_boot_b.img` 恢复原厂镜像：
 
 ```bash
 adb reboot bootloader
 fastboot reboot fastboot
 fastboot getvar is-userspace   # yes
-fastboot flash init_boot_b backup/init_boot_b.img
+fastboot flash init_boot_b backup/V1.5.25/init_boot_b.img
 fastboot reboot
 ```
 
-如刷写失败，不要再进行其他写入，先保留设备现状并检查 fastboot/fastbootd 模式和槽位。`backup/` 中保留了原厂 `boot_b`、`init_boot_b` 和 `vbmeta_b`，可作为进一步恢复时的备份。
+如刷写失败，不要再进行其他写入，先保留设备现状并检查 fastboot/fastbootd 模式和槽位。`backup/V1.5.25/` 中保留了原厂 `boot_b`、`init_boot_b` 和 `vbmeta_b`，可作为进一步恢复时的备份。
 
 ## 注意
 
