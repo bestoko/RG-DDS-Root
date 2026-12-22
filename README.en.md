@@ -7,6 +7,12 @@ Stock boot partitions, KernelSU Next patched images and official incremental OTA
 > [!IMPORTANT]
 > **To keep root, restore the stock `init_boot` on the running slot before installing the OTA.** Keep the device running through both steps. Reboot only after patching the target slot.
 
+## 9008 · Firehose · V1.6.27
+
+[9008 guide](EDL/README.en.md) · [Partition index](EDL/INDEX.md) · [Release](https://github.com/bestoko/RG-DDS-Root/releases/tag/edl-v1.6.27)
+
+Hold both volume buttons on the powered-off RG DDS while connecting USB. Look for 05C6:9008. Use stock init_boot for restoration or the KernelSU Next build for root. The captured A image is patched. Never switch to B just to test boot.
+
 ## V1.6.27 downloads
 
 Android 16 · KMI `android14-11` · KernelSU Next v3.4.2 (LKM)

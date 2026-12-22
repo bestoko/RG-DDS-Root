@@ -1,0 +1,482 @@
+{
+  "boot_a": {
+    "group": "android",
+    "size": 100663296,
+    "sha256": "3caf6fc5578408434e86ac305487c7f41d8e1888187528b12b1e6f108075ad8f",
+    "file": "backup/V1.6.27/boot_a.img"
+  },
+  "boot_b": {
+    "group": "android",
+    "size": 100663296,
+    "sha256": "e7d626534b2391ebd916c94ed0d2b820b3ac513d57c43947828028bf07819531",
+    "file": "backup/V1.5.25/boot_b.img"
+  },
+  "init_boot_a": {
+    "group": "android",
+    "size": 8388608,
+    "sha256": "7ea5b9420e7e76e0f6d517de45af890fe1eced2c4b8216dde577fa9577aaf15d",
+    "file": "patched/V1.6.27/kernelsu_next_patched_20261218_122521.img"
+  },
+  "init_boot_b": {
+    "group": "android",
+    "size": 8388608,
+    "sha256": "bf57edd21590098ac92566250ad2fbdf496bc2d16c27c1d5bc52de01d251478e",
+    "file": "backup/V1.5.25/init_boot_b.img"
+  },
+  "vendor_boot_a": {
+    "group": "android",
+    "size": 100663296,
+    "sha256": "999e51dce6be21759274705cfb2c3afbed66b5d2ed855f2ea1cc55757a16e599",
+    "file": "EDL/partitions/android/vendor_boot_a.img.zst"
+  },
+  "vendor_boot_b": {
+    "group": "android",
+    "size": 100663296,
+    "sha256": "c0a7affb495535deeca52f4422cc7b2c41b4245b7b5417dc3d8f4fe87c6e2de9",
+    "file": "EDL/partitions/android/vendor_boot_b.img.zst"
+  },
+  "dtbo_a": {
+    "group": "android",
+    "size": 37748736,
+    "sha256": "dead5c4b99dc5214c78e48f3a0b4012137deea62bd83872ccf3a9746a38fc0cc",
+    "file": "EDL/partitions/android/dtbo_a.img.zst"
+  },
+  "dtbo_b": {
+    "group": "android",
+    "size": 37748736,
+    "sha256": "9d1193766a43fbdc405955a8565ae2c6cb72ebb03af90e8fd01550369d404244",
+    "file": "EDL/partitions/android/dtbo_b.img.zst"
+  },
+  "recovery_a": {
+    "group": "android",
+    "size": 104857600,
+    "sha256": "a5c3e15c503871c7bd7b5e5ce8190d767523ad35ad783574000457050bab6ed3",
+    "file": "EDL/partitions/android/recovery_a.img.zst"
+  },
+  "recovery_b": {
+    "group": "android",
+    "size": 104857600,
+    "sha256": "d1ebafab55c938f5a91a9f98732b952e17ab28836c03ae4767935c5143205703",
+    "file": "EDL/partitions/android/recovery_b.img.zst"
+  },
+  "vbmeta_a": {
+    "group": "android",
+    "size": 65536,
+    "sha256": "075f37be33a978410536e7c87cb43a8b8e84730bc8044b94bd23869e71963ccb",
+    "file": "backup/V1.6.27/vbmeta_a.img"
+  },
+  "vbmeta_b": {
+    "group": "android",
+    "size": 65536,
+    "sha256": "ec858e91b05023d40c2bfae5a195194d56dd121da6ae9d0f476a6ccba6ca7d6b",
+    "file": "backup/V1.5.25/vbmeta_b.img"
+  },
+  "vbmeta_system_a": {
+    "group": "android",
+    "size": 65536,
+    "sha256": "cab51490cf2661d8c79db5356bec04f3fb37e15be4485ce247966540a6b1529e",
+    "file": "EDL/partitions/android/vbmeta_system_a.img.zst"
+  },
+  "vbmeta_system_b": {
+    "group": "android",
+    "size": 65536,
+    "sha256": "2143aad9189facc07000a4f3cec4a752e437ff2541b45102ac979a321fbf66ad",
+    "file": "EDL/partitions/android/vbmeta_system_b.img.zst"
+  },
+  "xbl_a": {
+    "group": "boot-chain",
+    "size": 3670016,
+    "sha256": "8c4499e54f0b7cdbb89635d0325bcc094f66cf6475c65db9f739eabcc0b61da2",
+    "file": "EDL/partitions/boot-chain/xbl_ab.img.zst"
+  },
+  "xbl_b": {
+    "group": "boot-chain",
+    "size": 3670016,
+    "sha256": "8c4499e54f0b7cdbb89635d0325bcc094f66cf6475c65db9f739eabcc0b61da2",
+    "file": "EDL/partitions/boot-chain/xbl_ab.img.zst"
+  },
+  "xbl_config_a": {
+    "group": "boot-chain",
+    "size": 307200,
+    "sha256": "92bf98fc7e45edc7ace5b57953b0e1bf29dab6f9fce3eab7266b2717a8f88d10",
+    "file": "EDL/partitions/boot-chain/xbl_config_ab.img.zst"
+  },
+  "xbl_config_b": {
+    "group": "boot-chain",
+    "size": 307200,
+    "sha256": "92bf98fc7e45edc7ace5b57953b0e1bf29dab6f9fce3eab7266b2717a8f88d10",
+    "file": "EDL/partitions/boot-chain/xbl_config_ab.img.zst"
+  },
+  "xbl_ramdump_a": {
+    "group": "boot-chain",
+    "size": 2097152,
+    "sha256": "dcecc8aef68bae0b857cc874dee2e5675d4f171c5a5540dff5e1534b389321d4",
+    "file": "EDL/partitions/boot-chain/xbl_ramdump_ab.img.zst"
+  },
+  "xbl_ramdump_b": {
+    "group": "boot-chain",
+    "size": 2097152,
+    "sha256": "dcecc8aef68bae0b857cc874dee2e5675d4f171c5a5540dff5e1534b389321d4",
+    "file": "EDL/partitions/boot-chain/xbl_ramdump_ab.img.zst"
+  },
+  "abl_a": {
+    "group": "boot-chain",
+    "size": 1048576,
+    "sha256": "88d72e88b46d4ae0c9974f0d18a7cb92c09f9352726814e124e12d887dc47862",
+    "file": "EDL/partitions/boot-chain/abl_ab.img.zst"
+  },
+  "abl_b": {
+    "group": "boot-chain",
+    "size": 1048576,
+    "sha256": "88d72e88b46d4ae0c9974f0d18a7cb92c09f9352726814e124e12d887dc47862",
+    "file": "EDL/partitions/boot-chain/abl_ab.img.zst"
+  },
+  "uefi_a": {
+    "group": "boot-chain",
+    "size": 5242880,
+    "sha256": "853b23f3df8d624f8dc53a70126737a4e668442371b7dc0ad9db3e6b3f15df32",
+    "file": "EDL/partitions/boot-chain/uefi_ab.img.zst"
+  },
+  "uefi_b": {
+    "group": "boot-chain",
+    "size": 5242880,
+    "sha256": "853b23f3df8d624f8dc53a70126737a4e668442371b7dc0ad9db3e6b3f15df32",
+    "file": "EDL/partitions/boot-chain/uefi_ab.img.zst"
+  },
+  "imagefv_a": {
+    "group": "boot-chain",
+    "size": 2097152,
+    "sha256": "9d9e9a83797fc07a32b2f65f872d24abf1e89ecad5877065841044bed097c5a8",
+    "file": "EDL/partitions/boot-chain/imagefv_ab.img.zst"
+  },
+  "imagefv_b": {
+    "group": "boot-chain",
+    "size": 2097152,
+    "sha256": "9d9e9a83797fc07a32b2f65f872d24abf1e89ecad5877065841044bed097c5a8",
+    "file": "EDL/partitions/boot-chain/imagefv_ab.img.zst"
+  },
+  "uefisecapp_a": {
+    "group": "boot-chain",
+    "size": 2097152,
+    "sha256": "b7af53c40e4b6de879df1ceeb5222520b92a73f2943a85b0c7e0f0c446113b1d",
+    "file": "EDL/partitions/boot-chain/uefisecapp_ab.img.zst"
+  },
+  "uefisecapp_b": {
+    "group": "boot-chain",
+    "size": 2097152,
+    "sha256": "b7af53c40e4b6de879df1ceeb5222520b92a73f2943a85b0c7e0f0c446113b1d",
+    "file": "EDL/partitions/boot-chain/uefisecapp_ab.img.zst"
+  },
+  "multiimgqti_a": {
+    "group": "boot-chain",
+    "size": 32768,
+    "sha256": "7d0c1c26840fc730d4c46ede45089fd0945e8892883088bbc547eadce8092890",
+    "file": "EDL/partitions/boot-chain/multiimgqti_ab.img.zst"
+  },
+  "multiimgqti_b": {
+    "group": "boot-chain",
+    "size": 32768,
+    "sha256": "7d0c1c26840fc730d4c46ede45089fd0945e8892883088bbc547eadce8092890",
+    "file": "EDL/partitions/boot-chain/multiimgqti_ab.img.zst"
+  },
+  "multiimgoem_a": {
+    "group": "boot-chain",
+    "size": 32768,
+    "sha256": "7e5b467cb4b0e769ec8142e406c1d4c7fa0d00d503e484b32f0d724b448d8ad6",
+    "file": "EDL/partitions/boot-chain/multiimgoem_ab.img.zst"
+  },
+  "multiimgoem_b": {
+    "group": "boot-chain",
+    "size": 32768,
+    "sha256": "7e5b467cb4b0e769ec8142e406c1d4c7fa0d00d503e484b32f0d724b448d8ad6",
+    "file": "EDL/partitions/boot-chain/multiimgoem_ab.img.zst"
+  },
+  "bluetooth_a": {
+    "group": "firmware",
+    "size": 4194304,
+    "sha256": "1eed79d9c432f5a26bccec40f97b269641ac554da5cfdef8f360fd6f867b8289",
+    "file": "EDL/partitions/firmware/bluetooth_ab.img.zst"
+  },
+  "bluetooth_b": {
+    "group": "firmware",
+    "size": 4194304,
+    "sha256": "1eed79d9c432f5a26bccec40f97b269641ac554da5cfdef8f360fd6f867b8289",
+    "file": "EDL/partitions/firmware/bluetooth_ab.img.zst"
+  },
+  "modem_a": {
+    "group": "firmware",
+    "size": 367001600,
+    "sha256": "77777279296ee94e7e224ec6277f6335118059379a85b87ed8db167dff892b2d",
+    "file": "EDL/partitions/firmware/modem_a.img.zst"
+  },
+  "modem_b": {
+    "group": "firmware",
+    "size": 367001600,
+    "sha256": "e845397b2c798052111366184f2089e1717e3b81eccc557338cffa9881a7a0e0",
+    "file": "EDL/partitions/firmware/modem_b.img.zst"
+  },
+  "dsp_a": {
+    "group": "firmware",
+    "size": 67108864,
+    "sha256": "c825bc72657805eefddef531a257ec471df5eef6eaedc5d27902b3786b618618",
+    "file": "EDL/partitions/firmware/dsp_ab.img.zst"
+  },
+  "dsp_b": {
+    "group": "firmware",
+    "size": 67108864,
+    "sha256": "c825bc72657805eefddef531a257ec471df5eef6eaedc5d27902b3786b618618",
+    "file": "EDL/partitions/firmware/dsp_ab.img.zst"
+  },
+  "aop_a": {
+    "group": "firmware",
+    "size": 524288,
+    "sha256": "1736c7c69e6f77476ef113d33420496cd04731613c4734610d5b155d95705b07",
+    "file": "EDL/partitions/firmware/aop_ab.img.zst"
+  },
+  "aop_b": {
+    "group": "firmware",
+    "size": 524288,
+    "sha256": "1736c7c69e6f77476ef113d33420496cd04731613c4734610d5b155d95705b07",
+    "file": "EDL/partitions/firmware/aop_ab.img.zst"
+  },
+  "aop_config_a": {
+    "group": "firmware",
+    "size": 524288,
+    "sha256": "5aaef66875257ac3ca1bea2c5d5a06af6c169ba1f3915f3259ca619e47b56447",
+    "file": "EDL/partitions/firmware/aop_config_ab.img.zst"
+  },
+  "aop_config_b": {
+    "group": "firmware",
+    "size": 524288,
+    "sha256": "5aaef66875257ac3ca1bea2c5d5a06af6c169ba1f3915f3259ca619e47b56447",
+    "file": "EDL/partitions/firmware/aop_config_ab.img.zst"
+  },
+  "cpucp_a": {
+    "group": "firmware",
+    "size": 1048576,
+    "sha256": "71197dd2c9101b4a811ab382ff66e9245dc9e848768e5e50f779b27551f640d1",
+    "file": "EDL/partitions/firmware/cpucp_ab.img.zst"
+  },
+  "cpucp_b": {
+    "group": "firmware",
+    "size": 1048576,
+    "sha256": "71197dd2c9101b4a811ab382ff66e9245dc9e848768e5e50f779b27551f640d1",
+    "file": "EDL/partitions/firmware/cpucp_ab.img.zst"
+  },
+  "cpucp_dtb_a": {
+    "group": "firmware",
+    "size": 65536,
+    "sha256": "6f8a0b1893aff84128eedd632e6ea82c86a76443f0665a00d7240a8389899ba1",
+    "file": "EDL/partitions/firmware/cpucp_dtb_ab.img.zst"
+  },
+  "cpucp_dtb_b": {
+    "group": "firmware",
+    "size": 65536,
+    "sha256": "6f8a0b1893aff84128eedd632e6ea82c86a76443f0665a00d7240a8389899ba1",
+    "file": "EDL/partitions/firmware/cpucp_dtb_ab.img.zst"
+  },
+  "devcfg_a": {
+    "group": "firmware",
+    "size": 131072,
+    "sha256": "0382691ec702bb365969d9b81aebea1a3cbcb7da2114971f626c023da1aac132",
+    "file": "EDL/partitions/firmware/devcfg_ab.img.zst"
+  },
+  "devcfg_b": {
+    "group": "firmware",
+    "size": 131072,
+    "sha256": "0382691ec702bb365969d9b81aebea1a3cbcb7da2114971f626c023da1aac132",
+    "file": "EDL/partitions/firmware/devcfg_ab.img.zst"
+  },
+  "qupfw_a": {
+    "group": "firmware",
+    "size": 81920,
+    "sha256": "f5e652828d949a0096a4225753598b5b0c3b3d7f8402cc74ef9e5f98a1831238",
+    "file": "EDL/partitions/firmware/qupfw_ab.img.zst"
+  },
+  "qupfw_b": {
+    "group": "firmware",
+    "size": 81920,
+    "sha256": "f5e652828d949a0096a4225753598b5b0c3b3d7f8402cc74ef9e5f98a1831238",
+    "file": "EDL/partitions/firmware/qupfw_ab.img.zst"
+  },
+  "shrm_a": {
+    "group": "firmware",
+    "size": 262144,
+    "sha256": "326f925bd57a2cb6c5a008b5e4528283f28533ae949f2be7b904cab5f0a22fbb",
+    "file": "EDL/partitions/firmware/shrm_ab.img.zst"
+  },
+  "shrm_b": {
+    "group": "firmware",
+    "size": 262144,
+    "sha256": "326f925bd57a2cb6c5a008b5e4528283f28533ae949f2be7b904cab5f0a22fbb",
+    "file": "EDL/partitions/firmware/shrm_ab.img.zst"
+  },
+  "vm-bootsys_a": {
+    "group": "platform",
+    "size": 563200000,
+    "sha256": "160984430589a96517a4444c5e4e70559d7038a6a77007c355cc7d3b6bc14c5c",
+    "file": "release/vm-bootsys_a.img.zst"
+  },
+  "vm-bootsys_b": {
+    "group": "platform",
+    "size": 563200000,
+    "sha256": "6172ec619992a757261725936fe7fa03df019293ecc1ddd78a0603b887571d42",
+    "file": "release/vm-bootsys_b.img.zst"
+  },
+  "pvmfw_a": {
+    "group": "platform",
+    "size": 1048576,
+    "sha256": "c8539f655754d14d5f67fc9fcff14808960d7c69c36ff6ca4ba252bd6c9faacf",
+    "file": "EDL/partitions/platform/pvmfw_ab.img.zst"
+  },
+  "pvmfw_b": {
+    "group": "platform",
+    "size": 1048576,
+    "sha256": "c8539f655754d14d5f67fc9fcff14808960d7c69c36ff6ca4ba252bd6c9faacf",
+    "file": "EDL/partitions/platform/pvmfw_ab.img.zst"
+  },
+  "hyp_a": {
+    "group": "platform",
+    "size": 8388608,
+    "sha256": "ac845909806c96425fe3d4cbb7725627774e08bdc528db9f9c7f07da16520d96",
+    "file": "EDL/partitions/platform/hyp_ab.img.zst"
+  },
+  "hyp_b": {
+    "group": "platform",
+    "size": 8388608,
+    "sha256": "ac845909806c96425fe3d4cbb7725627774e08bdc528db9f9c7f07da16520d96",
+    "file": "EDL/partitions/platform/hyp_ab.img.zst"
+  },
+  "tz_a": {
+    "group": "platform",
+    "size": 4194304,
+    "sha256": "b045ba89774714b040047ce300b8fe02c34476bea2a383f800ec1566ef5f882e",
+    "file": "EDL/partitions/platform/tz_ab.img.zst"
+  },
+  "tz_b": {
+    "group": "platform",
+    "size": 4194304,
+    "sha256": "b045ba89774714b040047ce300b8fe02c34476bea2a383f800ec1566ef5f882e",
+    "file": "EDL/partitions/platform/tz_ab.img.zst"
+  },
+  "keymaster_a": {
+    "group": "platform",
+    "size": 524288,
+    "sha256": "8668123cc4497a1219c39152f0b0e0b7858ca3513f9f3431ab5c02c6d2a5674b",
+    "file": "EDL/partitions/platform/keymaster_ab.img.zst"
+  },
+  "keymaster_b": {
+    "group": "platform",
+    "size": 524288,
+    "sha256": "8668123cc4497a1219c39152f0b0e0b7858ca3513f9f3431ab5c02c6d2a5674b",
+    "file": "EDL/partitions/platform/keymaster_ab.img.zst"
+  },
+  "featenabler_a": {
+    "group": "platform",
+    "size": 131072,
+    "sha256": "5776efd373967b26c6b0b440d8506f27bc34c4d2e20508f61f6543035c085e20",
+    "file": "EDL/partitions/platform/featenabler_ab.img.zst"
+  },
+  "featenabler_b": {
+    "group": "platform",
+    "size": 131072,
+    "sha256": "5776efd373967b26c6b0b440d8506f27bc34c4d2e20508f61f6543035c085e20",
+    "file": "EDL/partitions/platform/featenabler_ab.img.zst"
+  },
+  "toolsfv": {
+    "group": "shared",
+    "size": 1048576,
+    "sha256": "fa60173dd14f5782ae7d2d9fbc4b2714b2d13a27bd32a37d01e53c313dd07fd9",
+    "file": "EDL/partitions/shared/toolsfv.img.zst"
+  },
+  "storsec": {
+    "group": "shared",
+    "size": 131072,
+    "sha256": "a64b984895f9b11355b9816a8dc23ffb7b8559cde49591c1f530e94efa50e47c",
+    "file": "EDL/partitions/shared/storsec.img.zst"
+  },
+  "qmcs": {
+    "group": "shared",
+    "size": 31457280,
+    "sha256": "e233914dc01fbf5eacca40becffc2ad65cde5eae85aece53a3e83a53c096d113",
+    "file": "EDL/partitions/shared/qmcs.img.zst"
+  },
+  "apdp": {
+    "group": "shared",
+    "size": 262144,
+    "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "file": "EDL/partitions/shared/apdp.img.zst"
+  },
+  "apdpb": {
+    "group": "shared",
+    "size": 262144,
+    "sha256": "8a39d2abd3999ab73c34db2476849cddf303ce389b35826850f9a700589b4a90",
+    "file": "EDL/partitions/shared/apdpb.img.zst"
+  },
+  "cdt": {
+    "group": "shared",
+    "size": 131072,
+    "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "file": "EDL/partitions/shared/cdt.img.zst"
+  },
+  "dpm": {
+    "group": "shared",
+    "size": 8192,
+    "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+    "file": "EDL/partitions/shared/dpm.img.zst"
+  },
+  "mdcompress": {
+    "group": "shared",
+    "size": 20971520,
+    "sha256": "cd52d81e25f372e6fa4db2c0dfceb59862c1969cab17096da352b34950c973cc",
+    "file": "EDL/partitions/shared/mdcompress.img.zst"
+  },
+  "tzsc": {
+    "group": "shared",
+    "size": 131072,
+    "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471",
+    "file": "EDL/partitions/shared/tzsc.img.zst"
+  },
+  "odm_a": {
+    "group": "logical",
+    "size": 1531904,
+    "sha256": "01e3d610022ba2de01eeb8356bad366a87886581b49b5d6e41c6a3872c80aa7c",
+    "file": "release/odm_a.img.zst"
+  },
+  "system_dlkm_a": {
+    "group": "logical",
+    "size": 12353536,
+    "sha256": "95a14524cc7eb107f4c8cbb2ed72ebab79746652d1f23644b9026ffe0bc1a492",
+    "file": "release/system_dlkm_a.img.zst"
+  },
+  "vendor_dlkm_a": {
+    "group": "logical",
+    "size": 105926656,
+    "sha256": "0c6b3214c1538923cb6503d695f4fa3c890be7a54104d90464a991a74d096142",
+    "file": "release/vendor_dlkm_a.img.zst"
+  },
+  "system_ext_a": {
+    "group": "logical",
+    "size": 506060800,
+    "sha256": "50400abf4499255e11eafc8f2f31867350a3965738d93c39dc0ea38ca808688f",
+    "file": "release/system_ext_a.img.zst"
+  },
+  "product_a": {
+    "group": "logical",
+    "size": 870993920,
+    "sha256": "859d55bf3c978d78c3276dd61be27462bdd236f7b174620900d0032561fb484f",
+    "file": "release/product_a.img.zst"
+  },
+  "vendor_a": {
+    "group": "logical",
+    "size": 2604867584,
+    "sha256": "d700af237c2a1c8c6f492cf459dc9b0fec4f34471a12bbb6c91e234576371c81",
+    "file": "release/vendor_a.img.zst.001"
+  },
+  "system_a": {
+    "group": "logical",
+    "size": 7570046976,
+    "sha256": "03109ecaa36ddadd1aeccae4cb01496af530db0842a4088d96b1f688318a2003",
+    "file": "release/system_a.img.zst.001"
+  }
+}

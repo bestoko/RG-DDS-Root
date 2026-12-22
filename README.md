@@ -7,6 +7,12 @@ RG DDS 原厂启动分区、KernelSU Next 修补镜像与官方增量 OTA 归档
 > [!IMPORTANT]
 > **保留 Root 升级时，先恢复当前槽的原厂 `init_boot`，再安装 OTA。** 恢复后和更新安装完成后都先不要重启，等目标槽修补成功再重启。
 
+## 9008 · Firehose · V1.6.27
+
+[9008 使用说明](EDL/README.md) · [分类分区索引](EDL/INDEX.md) · [Release](https://github.com/bestoko/RG-DDS-Root/releases/tag/edl-v1.6.27)
+
+完全关机后同时按住音量＋和音量－接入 USB，确认出现 05C6:9008。恢复原厂选 stock，保留 Root 选 KernelSU Next 修补版。本次读出的 init_boot_a 已修补，切到旧 B 槽曾导致启动失败。
+
 ## V1.6.27 下载
 
 Android 16 · KMI `android14-11` · KernelSU Next v3.4.2（LKM）

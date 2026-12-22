@@ -1,0 +1,6 @@
+EDL/**/*.log
+EDL/**/*.part
+EDL/**/__pycache__/
+EDL/**/*.img
+EDL/**/*.bin
+EDL/**/edlclient/
