@@ -9,12 +9,14 @@ Stock boot partitions, KernelSU Next patched images and official incremental OTA
 
 ## V1.6.27 downloads
 
+[Root downloads · Stock and patched init_boot](https://github.com/bestoko/RG-DDS-Root/releases/tag/root-v1.6.27)
+
 Android 16 · KMI `android14-11` · KernelSU Next v3.4.2 (LKM)
 
 | File | Purpose |
 | --- | --- |
-| [Stock init_boot_a.img](backup/V1.6.27/init_boot_a.img) | Restore stock or create your own patch |
-| [Patched init_boot_a.img](patched/V1.6.27/kernelsu_next_patched_20261218_122521.img) | Patched with the bundled LKM, `bundled=1` |
+| [Stock init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27/RG-DDS-V1.6.27-init_boot-stock.img) | Restore stock or create your own patch |
+| [Patched init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27/RG-DDS-V1.6.27-init_boot-KernelSU-Next-v3.4.2.img) | Patched with the bundled LKM, `bundled=1` |
 | [boot_a.img](backup/V1.6.27/boot_a.img) · [vbmeta_a.img](backup/V1.6.27/vbmeta_a.img) | Stock partitions from the same build |
 | [KernelSU Next APK](apk/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk) | Manager v3.4.2 (33355) |
 

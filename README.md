@@ -9,12 +9,14 @@ RG DDS 原厂启动分区、KernelSU Next 修补镜像与官方增量 OTA 归档
 
 ## V1.6.27 下载
 
+[Root 专用下载 · 原厂与修补版 init_boot](https://github.com/bestoko/RG-DDS-Root/releases/tag/root-v1.6.27)
+
 Android 16 · KMI `android14-11` · KernelSU Next v3.4.2（LKM）
 
 | 文件 | 用途 |
 | --- | --- |
-| [原厂 init_boot_a.img](backup/V1.6.27/init_boot_a.img) | 恢复原厂或自行修补 |
-| [修补版 init_boot_a.img](patched/V1.6.27/kernelsu_next_patched_20261218_122521.img) | 使用内置 LKM 修补，`bundled=1` |
+| [原厂 init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27/RG-DDS-V1.6.27-init_boot-stock.img) | 恢复原厂或自行修补 |
+| [修补版 init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27/RG-DDS-V1.6.27-init_boot-KernelSU-Next-v3.4.2.img) | 使用内置 LKM 修补，`bundled=1` |
 | [boot_a.img](backup/V1.6.27/boot_a.img) · [vbmeta_a.img](backup/V1.6.27/vbmeta_a.img) | 同版本原厂分区备份 |
 | [KernelSU Next APK](apk/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk) | 管理器 v3.4.2（33355） |
 
