@@ -7,12 +7,6 @@ Stock boot partitions, KernelSU Next patched images and official incremental OTA
 > [!IMPORTANT]
 > **To keep root, restore the stock `init_boot` on the running slot before installing the OTA.** Keep the device running through both steps. Reboot only after patching the target slot.
 
-## 9008 · Firehose · V1.6.27
-
-[9008 guide](EDL/README.en.md) · [Partition index](EDL/INDEX.md) · [Release](https://github.com/bestoko/RG-DDS-Root/releases/tag/edl-v1.6.27)
-
-Hold both volume buttons on the powered-off RG DDS while connecting USB. Look for 05C6:9008. Use stock init_boot for restoration or the KernelSU Next build for root. The captured A image is patched. Never switch to B just to test boot.
-
 ## V1.6.27 downloads
 
 Android 16 · KMI `android14-11` · KernelSU Next v3.4.2 (LKM)
@@ -103,3 +97,15 @@ Run `fastboot reboot` only after a successful flash. To keep root during an upda
 - **V1.5.25 → V1.6.27** · [OTA download and checksum](https://github.com/bestoko/RG-DDS-Root/releases/tag/ota-v1.5.25-to-v1.6.27) · [Source notes in Chinese](official-ota-archive/V1.5.25-to-V1.6.27/). The URL came from FotaApp’s update response. This incremental package cannot restore a full system.
 
 Thanks to [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next) and DeepSeek V4.1 Flash 1214.
+
+## Appendix · Qualcomm 9008 (EDL)
+
+**Routine rooting uses fastbootd.** Use EDL for low-level backups or recovery when Android will not boot.
+
+1. Install the Qualcomm 9008 serial driver on Windows. Unplug the RG DDS and power it off completely.
+2. Hold **Volume Up and Volume Down** while connecting USB. Release both buttons when Device Manager shows **Qualcomm HS-USB QDLoader 9008** (`05C6:9008`). The screens may stay black.
+3. Follow the guide below to load `xbl_s_devprg_ns.melf` and back up your own boot partitions with `backup.py`. Add `--reset` to reboot after a successful backup.
+
+Do not switch slots to test boot. The older B slot failed to boot on the V1.6.27 test device.
+
+[9008 guide](EDL/README.en.md) · [Partition index](EDL/INDEX.md) · [Release](https://github.com/bestoko/RG-DDS-Root/releases/tag/edl-v1.6.27)

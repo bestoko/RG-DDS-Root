@@ -7,12 +7,6 @@ RG DDS 原厂启动分区、KernelSU Next 修补镜像与官方增量 OTA 归档
 > [!IMPORTANT]
 > **保留 Root 升级时，先恢复当前槽的原厂 `init_boot`，再安装 OTA。** 恢复后和更新安装完成后都先不要重启，等目标槽修补成功再重启。
 
-## 9008 · Firehose · V1.6.27
-
-[9008 使用说明](EDL/README.md) · [分类分区索引](EDL/INDEX.md) · [Release](https://github.com/bestoko/RG-DDS-Root/releases/tag/edl-v1.6.27)
-
-完全关机后同时按住音量＋和音量－接入 USB，确认出现 05C6:9008。恢复原厂选 stock，保留 Root 选 KernelSU Next 修补版。本次读出的 init_boot_a 已修补，切到旧 B 槽曾导致启动失败。
-
 ## V1.6.27 下载
 
 Android 16 · KMI `android14-11` · KernelSU Next v3.4.2（LKM）
@@ -103,3 +97,15 @@ fastboot flash init_boot_SLOT backup/Vx.x.xx/init_boot_SLOT.img
 - **V1.5.25 → V1.6.27** · [OTA 下载与校验](https://github.com/bestoko/RG-DDS-Root/releases/tag/ota-v1.5.25-to-v1.6.27) · [来源记录](official-ota-archive/V1.5.25-to-V1.6.27/)。下载地址提取自 FotaApp 的更新响应，仅适用于增量升级，无法用于全量恢复。
 
 感谢 [KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next) 与 DeepSeek V4.1 Flash 1214。
+
+## 附录：高通 9008（EDL）简明用法
+
+**常规 Root 直接使用 fastbootd 即可。** 需要底层备份或系统无法启动时，再考虑使用 9008。
+
+1. 在 Windows 安装高通 9008 串口驱动，拔掉 USB 线，将 RG DDS 完全关机。
+2. **同时按住音量＋和音量－，接入 USB。** 设备管理器出现 **Qualcomm HS-USB QDLoader 9008**（`05C6:9008`）后松手。此时掌机可能保持黑屏。
+3. 按下方指南运行 `backup.py`，加载 `xbl_s_devprg_ns.melf` 并备份本机启动分区。加上 `--reset` 可在备份成功后自动重启。
+
+不要随意切槽测试。V1.6.27 实机切到旧 B 槽后曾无法正常启动。
+
+[9008 使用说明](EDL/README.md) · [分类分区索引](EDL/INDEX.md) · [Release](https://github.com/bestoko/RG-DDS-Root/releases/tag/edl-v1.6.27)
