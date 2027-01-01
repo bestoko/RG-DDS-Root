@@ -9,16 +9,19 @@ RG DDS 原厂启动分区、KernelSU Next 修补镜像与官方增量 OTA 归档
 
 ## V1.6.27 下载
 
-[Root 专用下载 · 原厂与修补版 init_boot](https://github.com/bestoko/RG-DDS-Root/releases/tag/root-v1.6.27)
+[Root 专用下载 · 原厂与修补版 init_boot](https://github.com/bestoko/RG-DDS-Root/releases/tag/root-v1.6.27-ksunext-v3.5.0)
 
-Android 16 · KMI `android14-11` · KernelSU Next v3.4.2（LKM）
+> [!IMPORTANT]
+> **修补镜像和管理器请一一对应。** 本页的 V1.6.27 修补镜像请搭配 KernelSU Next v3.5.0（33808）。管理器通过 UAPI 与镜像中的内核模块通信。单独升级 APK 可能导致接口版本不匹配，出现“版本过低”提示，影响 Root 授权管理。升级时请用新版管理器重新修补同一固件的原厂 `init_boot`，或下载配套镜像。
+
+Android 16 · KMI `android14-11` · KernelSU Next v3.5.0（LKM）
 
 | 文件 | 用途 |
 | --- | --- |
-| [原厂 init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27/RG-DDS-V1.6.27-init_boot-stock.img) | 恢复原厂或自行修补 |
-| [修补版 init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27/RG-DDS-V1.6.27-init_boot-KernelSU-Next-v3.4.2.img) | 使用内置 LKM 修补，`bundled=1` |
+| [原厂 init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27-ksunext-v3.5.0/RG-DDS-V1.6.27-init_boot-stock.img) | 恢复原厂或自行修补 |
+| [修补版 init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27-ksunext-v3.5.0/RG-DDS-V1.6.27-init_boot-KernelSU-Next-v3.5.0.img) | 已在实机验证启动和 Root 权限 |
 | [boot_a.img](backup/V1.6.27/boot_a.img) · [vbmeta_a.img](backup/V1.6.27/vbmeta_a.img) | 同版本原厂分区备份 |
-| [KernelSU Next APK](apk/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk) | 管理器 v3.4.2（33355） |
+| [KernelSU Next APK](apk/v3.5.0/KernelSU_Next_v3.5.0_33808-release.apk) | 管理器 v3.5.0（33808） |
 
 原厂镜像来自本机 OTA 安装完成、首次重启前的 A 槽。修补版由机上的 KernelSU Next 生成，刷入后已回读校验。写入前请确认引导加载程序已解锁，并核对固件版本、目标槽位和 [SHA-256](SHA256SUMS)。
 

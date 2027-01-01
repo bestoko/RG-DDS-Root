@@ -9,16 +9,19 @@ Stock boot partitions, KernelSU Next patched images and official incremental OTA
 
 ## V1.6.27 downloads
 
-[Root downloads · Stock and patched init_boot](https://github.com/bestoko/RG-DDS-Root/releases/tag/root-v1.6.27)
+[Root downloads · Stock and patched init_boot](https://github.com/bestoko/RG-DDS-Root/releases/tag/root-v1.6.27-ksunext-v3.5.0)
 
-Android 16 · KMI `android14-11` · KernelSU Next v3.4.2 (LKM)
+> [!IMPORTANT]
+> **Use the patched image and manager as a pair.** This V1.6.27 image goes with KernelSU Next v3.5.0 (33808). The manager communicates with the kernel module through UAPI. Updating only the APK can cause a UAPI mismatch, trigger a version warning and prevent root permission management. When upgrading, patch the stock `init_boot` for your firmware with the new manager or download its matching image.
+
+Android 16 · KMI `android14-11` · KernelSU Next v3.5.0 (LKM)
 
 | File | Purpose |
 | --- | --- |
-| [Stock init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27/RG-DDS-V1.6.27-init_boot-stock.img) | Restore stock or create your own patch |
-| [Patched init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27/RG-DDS-V1.6.27-init_boot-KernelSU-Next-v3.4.2.img) | Patched with the bundled LKM, `bundled=1` |
+| [Stock init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27-ksunext-v3.5.0/RG-DDS-V1.6.27-init_boot-stock.img) | Restore stock or create your own patch |
+| [Patched init_boot_a.img](https://github.com/bestoko/RG-DDS-Root/releases/download/root-v1.6.27-ksunext-v3.5.0/RG-DDS-V1.6.27-init_boot-KernelSU-Next-v3.5.0.img) | Boot and root verified on device |
 | [boot_a.img](backup/V1.6.27/boot_a.img) · [vbmeta_a.img](backup/V1.6.27/vbmeta_a.img) | Stock partitions from the same build |
-| [KernelSU Next APK](apk/v3.4.2/KernelSU_Next_v3.4.2_33355-release.apk) | Manager v3.4.2 (33355) |
+| [KernelSU Next APK](apk/v3.5.0/KernelSU_Next_v3.5.0_33808-release.apk) | Manager v3.5.0 (33808) |
 
 The stock images were backed up from slot A after the OTA finished and before the first reboot. KernelSU Next generated the patch on the device. The flashed partition was read back and verified. Before flashing, confirm that the bootloader is unlocked and check the firmware version, target slot and [SHA-256 hashes](SHA256SUMS).
 
